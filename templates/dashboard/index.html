@@ -30,6 +30,9 @@
 
         /* Tabela rolável */
         .table-scroll { max-height: 400px; overflow-y: auto; }
+
+        /* Ícones dos poluentes */
+        .pollutant-icon { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; background: #e9ecef; border-radius: 50%; color: #495057; font-weight: bold; margin-right: 10px; }
     </style>
 </head>
 <body>
@@ -69,7 +72,7 @@
     <div class="row">
         <!-- COLUNA ESQUERDA: SIMULADOR -->
         <div class="col-lg-4">
-            <div class="card h-100 border-primary">
+            <div class="card border-primary">
                 <div class="card-header bg-primary text-white fw-bold">
                     <i class="fas fa-calculator"></i> Simulador de Impacto
                 </div>
@@ -156,37 +159,24 @@
             <div class="card">
                 <div class="card-header bg-white">
                     <ul class="nav nav-tabs card-header-tabs" id="myTab" role="tablist">
-                        <!-- 1. Distribuição -->
                         <li class="nav-item">
                             <button class="nav-link active" id="dist-tab" data-bs-toggle="tab" data-bs-target="#dist" type="button">Distribuição</button>
                         </li>
-
-                        <!-- 2. Mais Poluídas (Ranking Pior) -->
                         <li class="nav-item">
                             <button class="nav-link" id="top-tab" data-bs-toggle="tab" data-bs-target="#top" type="button">Mais Poluídas</button>
                         </li>
-
-                        <!-- 3. Menos Poluídas (Ranking Melhor) - NOVO -->
                         <li class="nav-item">
                             <button class="nav-link" id="bottom-tab" data-bs-toggle="tab" data-bs-target="#bottom" type="button">Menos Poluídas</button>
                         </li>
-
-                        <!-- 4. Todas as Cidades (Tabela) - NOVO -->
                         <li class="nav-item">
-                            <button class="nav-link" id="all-cities-tab" data-bs-toggle="tab" data-bs-target="#allcities" type="button">Todas as Cidades</button>
+                            <button class="nav-link" id="all-cities-tab" data-bs-toggle="tab" data-bs-target="#allcities" type="button">Todas</button>
                         </li>
-
-                        <!-- 5. Correlações -->
                         <li class="nav-item">
                             <button class="nav-link" id="corr-tab" data-bs-toggle="tab" data-bs-target="#corr" type="button">Correlações</button>
                         </li>
-
-                        <!-- 6. Leituras -->
                         <li class="nav-item">
                             <button class="nav-link" id="readings-tab" data-bs-toggle="tab" data-bs-target="#readings" type="button">Leituras</button>
                         </li>
-
-                        <!-- 7. Guia -->
                         <li class="nav-item">
                             <button class="nav-link" id="guide-tab" data-bs-toggle="tab" data-bs-target="#guide" type="button">Guia</button>
                         </li>
@@ -210,7 +200,7 @@
                             {% endif %}
                         </div>
 
-                        <!-- Aba 3: Menos Poluídas (NOVO) -->
+                        <!-- Aba 3: Menos Poluídas -->
                         <div class="tab-pane fade" id="bottom">
                              {% if graph_bottom10 %}
                                 <div class="alert alert-success py-1 text-center small mb-2">Cidades com menores médias de AQI (Melhor qualidade do ar)</div>
@@ -218,7 +208,7 @@
                             {% endif %}
                         </div>
 
-                        <!-- Aba 4: Todas as Cidades (Tabela) (NOVO) -->
+                        <!-- Aba 4: Todas as Cidades -->
                         <div class="tab-pane fade" id="allcities">
                             <h6 class="text-muted mb-3">Ranking completo (Ordenado do pior para o melhor)</h6>
                             <div class="table-scroll">
@@ -272,10 +262,11 @@
                             {% endif %}
                         </div>
 
-                        <!-- Aba 7: Guia -->
+                        <!-- Aba 7: Guia (ATUALIZADA) -->
                         <div class="tab-pane fade" id="guide">
+                            <!-- Seção 1: Tabela de Cores (Mantida) -->
                             <h5 class="mb-3 text-muted">Tabela de Referência AQI</h5>
-                            <div class="table-responsive">
+                            <div class="table-responsive mb-5">
                                 <table class="table table-bordered table-sm text-center align-middle">
                                     <thead class="table-light">
                                         <tr>
@@ -296,31 +287,97 @@
                                             <td>51 - 100</td>
                                             <td class="text-warning fw-bold" style="color: #d39e00 !important;">Moderado</td>
                                             <td><span class="badge badge-aqi-moderate w-100">&nbsp;</span></td>
-                                            <td class="text-start small text-muted">Aceitável.</td>
+                                            <td class="text-start small text-muted">Aceitável, risco para grupos sensíveis.</td>
                                         </tr>
                                         <tr>
                                             <td>101 - 150</td>
                                             <td class="text-warning fw-bold" style="color: #fd7e14 !important;">Inadequado</td>
                                             <td><span class="badge badge-aqi-sensitive w-100">&nbsp;</span></td>
-                                            <td class="text-start small text-muted">Grupos sensíveis afetados.</td>
+                                            <td class="text-start small text-muted">Grupos sensíveis podem sentir efeitos.</td>
                                         </tr>
                                         <tr>
                                             <td>151 - 200</td>
                                             <td class="text-danger fw-bold">Insalubre</td>
                                             <td><span class="badge badge-aqi-unhealthy w-100">&nbsp;</span></td>
-                                            <td class="text-start small text-muted">Todos afetados.</td>
+                                            <td class="text-start small text-muted">Todos podem sentir efeitos na saúde.</td>
                                         </tr>
                                         <tr>
                                             <td>201+</td>
                                             <td style="color: #6f42c1; font-weight: bold;">Muito Insalubre+</td>
                                             <td><span class="badge badge-aqi-very-unhealthy w-100">&nbsp;</span></td>
-                                            <td class="text-start small text-muted">Alerta de saúde.</td>
+                                            <td class="text-start small text-muted">Alerta de saúde geral.</td>
                                         </tr>
                                     </tbody>
                                 </table>
                             </div>
-                            <div class="alert alert-light border mt-2 small">
-                                <i class="fas fa-info-circle"></i> <strong>Fonte:</strong> <a href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank">US EPA</a>.
+
+                            <!-- Seção 2: Poluentes e Saúde (NOVA) -->
+                            <h5 class="mb-3 text-primary"><i class="fas fa-notes-medical"></i> Impacto dos Poluentes na Saúde (OMS)</h5>
+                            <div class="row g-3">
+                                <!-- PM2.5 -->
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded h-100 bg-light">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="pollutant-icon">PM<sub>2.5</sub></span>
+                                            <h6 class="mb-0 fw-bold">Partículas Finas (< 2.5µm)</h6>
+                                        </div>
+                                        <p class="small text-muted mb-0">Penetram profundamente nos pulmões e na corrente sanguínea. São o maior risco ambiental para a saúde, causando doenças cardiovasculares, respiratórias e câncer de pulmão.</p>
+                                    </div>
+                                </div>
+                                <!-- PM10 -->
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded h-100 bg-light">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="pollutant-icon">PM<sub>10</sub></span>
+                                            <h6 class="mb-0 fw-bold">Partículas Inaláveis (< 10µm)</h6>
+                                        </div>
+                                        <p class="small text-muted mb-0">Podem se alojar nos pulmões, causando irritação e agravamento de condições respiratórias como a asma.</p>
+                                    </div>
+                                </div>
+                                <!-- NO2 -->
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded h-100 bg-light">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="pollutant-icon">NO<sub>2</sub></span>
+                                            <h6 class="mb-0 fw-bold">Dióxido de Nitrogênio</h6>
+                                        </div>
+                                        <p class="small text-muted mb-0">Associado a doenças respiratórias, principalmente asma e bronquite em crianças. Reduz a função pulmonar e aumenta a inflamação das vias aéreas.</p>
+                                    </div>
+                                </div>
+                                <!-- O3 -->
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded h-100 bg-light">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="pollutant-icon">O<sub>3</sub></span>
+                                            <h6 class="mb-0 fw-bold">Ozônio (Nível do Solo)</h6>
+                                        </div>
+                                        <p class="small text-muted mb-0">Pode causar asma, redução da função pulmonar e doenças respiratórias. É formado pela reação da luz solar com outros poluentes.</p>
+                                    </div>
+                                </div>
+                                <!-- SO2 -->
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded h-100 bg-light">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="pollutant-icon">SO<sub>2</sub></span>
+                                            <h6 class="mb-0 fw-bold">Dióxido de Enxofre</h6>
+                                        </div>
+                                        <p class="small text-muted mb-0">Afeta o sistema respiratório e as funções pulmonares, além de causar irritação nos olhos. Precursor da chuva ácida.</p>
+                                    </div>
+                                </div>
+                                <!-- CO -->
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded h-100 bg-light">
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="pollutant-icon">CO</span>
+                                            <h6 class="mb-0 fw-bold">Monóxido de Carbono</h6>
+                                        </div>
+                                        <p class="small text-muted mb-0">Reduz a capacidade do sangue de transportar oxigênio. Em altas concentrações, causa tontura, dor de cabeça e riscos cardiovasculares.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="alert alert-light border mt-4 small">
+                                <i class="fas fa-info-circle"></i> <strong>Fonte:</strong> Informações baseadas nas diretrizes globais da <a href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health" target="_blank" class="text-decoration-none fw-bold">Organização Mundial da Saúde (OMS)</a> e <a href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank" class="text-decoration-none fw-bold">US EPA</a>.
                             </div>
                         </div>
 
