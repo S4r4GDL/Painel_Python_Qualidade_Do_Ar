@@ -1,4 +1,3 @@
-<!-- Nome do arquivo: dashboard/templates/dashboard/index.html -->
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -46,19 +45,22 @@
 
 <div class="container pb-5">
 
-    <!-- KPI RESULTADO DA SIMULAÇÃO -->
+    <div class="row">
+        <!-- COLUNA ESQUERDA: SIMULADOR -->
+        <div class="col-lg-4">
+                        <!-- KPI RESULTADO DA SIMULAÇÃO -->
     {% if simulation_result %}
-    <div class="row mb-4" id="simResultRow">
-        <div class="col-12">
+    <div class="row" id="simResultRow">
+        <div >
             <div class="card sim-result position-relative {{ simulation_result.alert_class }}">
                 <button type="button" class="btn-close position-absolute top-0 end-0 m-3" aria-label="Close" onclick="document.getElementById('simResultRow').style.display='none'"></button>
                 <div class="row align-items-center">
-                    <div class="col-md-8">
-                        <h3><i class="fas fa-check-circle"></i> Resultado da Simulação</h3>
+                    <div>
+                        <h4><i class="fas fa-check-circle"></i> Resultado da Simulação</h4>
                         <p class="mb-0">Com base nos parâmetros informados, a previsão do modelo é:</p>
                     </div>
-                    <div class="col-md-4 text-center">
-                        <div class="display-4 fw-bold">{{ simulation_result.predicted_aqi }}</div>
+                    <div class="text-center">
+                        <div class="display-6 fw-bold">{{ simulation_result.predicted_aqi }}</div>
                         <span class="badge fs-5 badge-aqi-{{ simulation_result.alert_class }}">
                             {{ simulation_result.status }}
                         </span>
@@ -69,9 +71,6 @@
     </div>
     {% endif %}
 
-    <div class="row">
-        <!-- COLUNA ESQUERDA: SIMULADOR -->
-        <div class="col-lg-4">
             <div class="card border-primary">
                 <div class="card-header bg-primary text-white fw-bold">
                     <i class="fas fa-calculator"></i> Simulador de Impacto
@@ -131,6 +130,7 @@
                     </form>
                 </div>
             </div>
+
         </div>
 
         <!-- COLUNA DIREITA: VISUALIZAÇÕES -->
@@ -138,14 +138,15 @@
             <div class="row">
                 <div class="col-md-4">
                     <div class="card p-3 text-center">
-                        <small class="text-muted">Cidades</small>
+                        <small class="text-muted">Cidades de coleta</small>
                         <h4 class="fw-bold">{{ kpis.cidades_unicas }}</h4>
                     </div>
                 </div>
+                <!-- KPI ATUALIZADO: PIOR AQI COM NOME DA CIDADE -->
                 <div class="col-md-4">
                     <div class="card p-3 text-center">
-                        <small class="text-muted">Pior AQI Hoje</small>
-                        <h4 class="text-danger fw-bold">{{ kpis.pior_aqi }}</h4>
+                        <small class="text-muted">Pior AQI Registrado</small>
+                        <h4 class="text-danger fw-bold mb-0">{{ kpis.pior_aqi }} - {{ kpis.cidade_pior_aqi }}</h4>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -174,9 +175,7 @@
                         <li class="nav-item">
                             <button class="nav-link" id="corr-tab" data-bs-toggle="tab" data-bs-target="#corr" type="button">Correlações</button>
                         </li>
-                        <li class="nav-item">
-                            <button class="nav-link" id="readings-tab" data-bs-toggle="tab" data-bs-target="#readings" type="button">Leituras</button>
-                        </li>
+                        <!-- Aba Leituras removida daqui -->
                         <li class="nav-item">
                             <button class="nav-link" id="guide-tab" data-bs-toggle="tab" data-bs-target="#guide" type="button">Guia</button>
                         </li>
@@ -208,7 +207,7 @@
                             {% endif %}
                         </div>
 
-                        <!-- Aba 4: Todas as Cidades -->
+                        <!-- Aba 4: Todas as Cidades (ATUALIZADA) -->
                         <div class="tab-pane fade" id="allcities">
                             <h6 class="text-muted mb-3">Ranking completo (Ordenado do pior para o melhor)</h6>
                             <div class="table-scroll">
@@ -217,6 +216,7 @@
                                         <tr>
                                             <th>#</th>
                                             <th>Cidade</th>
+                                            <th>Coletas</th> <!-- Nova coluna -->
                                             <th>AQI Médio</th>
                                             <th>Status</th>
                                         </tr>
@@ -226,6 +226,7 @@
                                         <tr>
                                             <td>{{ item.rank }}º</td>
                                             <td>{{ item.city }}</td>
+                                            <td>{{ item.count }}</td> <!-- Dado da nova coluna -->
                                             <td class="fw-bold">{{ item.aqi }}</td>
                                             <td>
                                                 {% if item.aqi <= 50 %}
@@ -255,14 +256,9 @@
                             {% endif %}
                         </div>
 
-                        <!-- Aba 6: Leituras -->
-                        <div class="tab-pane fade" id="readings">
-                             {% if graph_readings %}
-                                <img src="data:image/png;base64,{{ graph_readings }}" class="img-fluid" style="max-height: 350px; width: 100%; object-fit: contain;">
-                            {% endif %}
-                        </div>
+                        <!-- Aba Leituras removida daqui -->
 
-                        <!-- Aba 7: Guia (ATUALIZADA) -->
+                        <!-- Aba 7: Guia -->
                         <div class="tab-pane fade" id="guide">
                             <!-- Seção 1: Tabela de Cores (Mantida) -->
                             <h5 class="mb-3 text-muted">Tabela de Referência AQI</h5>

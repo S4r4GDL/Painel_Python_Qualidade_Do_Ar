@@ -1,5 +1,3 @@
-# Nome do arquivo: dashboard/views.py
-
 import matplotlib
 
 matplotlib.use('Agg')
@@ -153,27 +151,33 @@ def home(request):
         plt.title('Distribuição Global do AQI')
         graph_dist = get_graph()
 
-        # --- LÓGICA DE RANKING ---
-        avg_aqi_city = df.groupby('city')['aqi'].mean().sort_values(ascending=False)
+        # --- LÓGICA DE RANKING E TABELA ---
+        # Agrupa por cidade e calcula média E contagem
+        city_stats = df.groupby('city')['aqi'].agg(['mean', 'count']).sort_values(by='mean', ascending=False)
 
-        # Gráfico 2: Top 10 Mais Poluídas
+        # Gráfico 2: Top 10 Mais Poluídas (Usa a média calculada no groupby)
         plt.figure(figsize=(10, 5))
-        top10 = avg_aqi_city.head(10)
+        top10 = city_stats['mean'].head(10)
         sns.barplot(x=top10.values, y=top10.index, hue=top10.index, palette='magma', legend=False)
         plt.title('Top 10 Cidades Mais Poluídas (Médias)')
         graph_top10 = get_graph()
 
-        # Gráfico 3: Top 10 Menos Poluídas (Inverte a ordem para pegar os menores valores)
+        # Gráfico 3: Top 10 Menos Poluídas
         plt.figure(figsize=(10, 5))
-        bottom10 = avg_aqi_city.sort_values(ascending=True).head(10)
+        bottom10 = city_stats['mean'].sort_values(ascending=True).head(10)
         sns.barplot(x=bottom10.values, y=bottom10.index, hue=bottom10.index, palette='Greens_r', legend=False)
         plt.title('Top 10 Cidades Menos Poluídas (Melhor Ar)')
         graph_bottom10 = get_graph()
 
-        # Lista com Todas as Cidades (para a tabela)
-        # Transforma a Series em uma lista de dicionários para o template
-        all_cities_data = [{'rank': i + 1, 'city': city, 'aqi': round(aqi, 2)} for i, (city, aqi) in
-                           enumerate(avg_aqi_city.items())]
+        # Lista com Todas as Cidades (incluindo contagem)
+        all_cities_data = []
+        for i, (city, row) in enumerate(city_stats.iterrows()):
+            all_cities_data.append({
+                'rank': i + 1,
+                'city': city,
+                'aqi': round(row['mean'], 2),
+                'count': int(row['count'])  # Nova informação de contagem
+            })
 
         # Gráfico 4: Correlação
         plt.figure(figsize=(8, 6))
@@ -184,22 +188,15 @@ def home(request):
         plt.title('Correlação das Variáveis com o AQI')
         graph_corr = get_graph()
 
-        # Gráfico 5: Leituras por Cidade
-        plt.figure(figsize=(10, 5))
-        readings_city = df['city'].value_counts().head(10)
-        sns.barplot(x=readings_city.values, y=readings_city.index, hue=readings_city.index, palette='viridis',
-                    legend=False)
-        plt.title('Top 10 Cidades por Volume de Dados')
-        graph_readings = get_graph()
+        # REMOVIDO: Gráfico 5 de Leituras
 
         context.update({
             'kpis': kpis,
             'graph_dist': graph_dist,
             'graph_top10': graph_top10,
-            'graph_bottom10': graph_bottom10,  # Novo
-            'all_cities_data': all_cities_data,  # Novo
+            'graph_bottom10': graph_bottom10,
+            'all_cities_data': all_cities_data,
             'graph_corr': graph_corr,
-            'graph_readings': graph_readings,
             'model_metrics': metrics,
             'simulation_result': simulation_result
         })
