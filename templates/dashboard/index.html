@@ -7,31 +7,105 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        body { background-color: #f4f6f9; font-family: 'Segoe UI', sans-serif; }
-        .card { border: none; box-shadow: 0 2px 10px rgba(0,0,0,0.08); border-radius: 10px; margin-bottom: 20px; }
-        .header-section { background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%); color: white; padding: 2rem 0; margin-bottom: 2rem; }
+        body {
+            background-color: #f4f6f9;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .card {
+            border: none;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+        }
 
         /* Cores oficiais AQI */
-        .sim-result { padding: 20px; border-left: 8px solid; }
-        .sim-result.good { background-color: #e8f5e9; border-color: #28a745; }
-        .sim-result.moderate { background-color: #fff3cd; border-color: #ffc107; }
-        .sim-result.sensitive { background-color: #fff0e6; border-color: #fd7e14; }
-        .sim-result.unhealthy { background-color: #ffebee; border-color: #dc3545; }
-        .sim-result.very-unhealthy { background-color: #f3e5f5; border-color: #6f42c1; }
-        .sim-result.hazardous { background-color: #efebe9; border-color: #790000; }
+        .sim-result {
+            padding: 20px;
+            border-left: 8px solid;
+        }
 
-        .badge-aqi-good { background-color: #28a745; }
-        .badge-aqi-moderate { background-color: #ffc107; color: #000; }
-        .badge-aqi-sensitive { background-color: #fd7e14; }
-        .badge-aqi-unhealthy { background-color: #dc3545; }
-        .badge-aqi-very-unhealthy { background-color: #6f42c1; }
-        .badge-aqi-hazardous { background-color: #790000; }
+        .sim-result.good {
+            background-color: #e8f5e9;
+            border-color: #28a745;
+        }
+
+        .sim-result.moderate {
+            background-color: #fff3cd;
+            border-color: #ffc107;
+        }
+
+        .sim-result.sensitive {
+            background-color: #fff0e6;
+            border-color: #fd7e14;
+        }
+
+        .sim-result.unhealthy {
+            background-color: #ffebee;
+            border-color: #dc3545;
+        }
+
+        .sim-result.very-unhealthy {
+            background-color: #f3e5f5;
+            border-color: #6f42c1;
+        }
+
+        .sim-result.hazardous {
+            background-color: #efebe9;
+            border-color: #790000;
+        }
+
+        .badge-aqi-good {
+            background-color: #28a745;
+        }
+
+        .badge-aqi-moderate {
+            background-color: #ffc107;
+            color: #000;
+        }
+
+        .badge-aqi-sensitive {
+            background-color: #fd7e14;
+        }
+
+        .badge-aqi-unhealthy {
+            background-color: #dc3545;
+        }
+
+        .badge-aqi-very-unhealthy {
+            background-color: #6f42c1;
+        }
+
+        .badge-aqi-hazardous {
+            background-color: #790000;
+        }
 
         /* Tabela rolável */
-        .table-scroll { max-height: 400px; overflow-y: auto; }
+        .table-scroll {
+            max-height: 400px;
+            overflow-y: auto;
+        }
 
         /* Ícones dos poluentes */
-        .pollutant-icon { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; background: #e9ecef; border-radius: 50%; color: #495057; font-weight: bold; margin-right: 10px; }
+        .pollutant-icon {
+            width: 40px;
+            height: 40px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #e9ecef;
+            border-radius: 50%;
+            color: #495057;
+            font-weight: bold;
+            margin-right: 10px;
+        }
     </style>
 </head>
 <body>
@@ -48,28 +122,29 @@
     <div class="row">
         <!-- COLUNA ESQUERDA: SIMULADOR -->
         <div class="col-lg-4">
-                        <!-- KPI RESULTADO DA SIMULAÇÃO -->
-    {% if simulation_result %}
-    <div class="row" id="simResultRow">
-        <div >
-            <div class="card sim-result position-relative {{ simulation_result.alert_class }}">
-                <button type="button" class="btn-close position-absolute top-0 end-0 m-3" aria-label="Close" onclick="document.getElementById('simResultRow').style.display='none'"></button>
-                <div class="row align-items-center">
+            <!-- KPI RESULTADO DA SIMULAÇÃO -->
+            {% if simulation_result %}
+                <div class="row" id="simResultRow">
                     <div>
-                        <h4><i class="fas fa-check-circle"></i> Resultado da Simulação</h4>
-                        <p class="mb-0">Com base nos parâmetros informados, a previsão do modelo é:</p>
-                    </div>
-                    <div class="text-center">
-                        <div class="display-6 fw-bold">{{ simulation_result.predicted_aqi }}</div>
-                        <span class="badge fs-5 badge-aqi-{{ simulation_result.alert_class }}">
+                        <div class="card sim-result position-relative {{ simulation_result.alert_class }}">
+                            <button type="button" class="btn-close position-absolute top-0 end-0 m-3" aria-label="Close"
+                                    onclick="document.getElementById('simResultRow').style.display='none'"></button>
+                            <div class="row align-items-center">
+                                <div>
+                                    <h4><i class="fas fa-check-circle"></i> Resultado da Simulação</h4>
+                                    <p class="mb-0">Com base nos parâmetros informados, a previsão do modelo é:</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="display-6 fw-bold">{{ simulation_result.predicted_aqi }}</div>
+                                    <span class="badge fs-5 badge-aqi-{{ simulation_result.alert_class }}">
                             {{ simulation_result.status }}
                         </span>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
-        </div>
-    </div>
-    {% endif %}
+            {% endif %}
 
             <div class="card border-primary">
                 <div class="card-header bg-primary text-white fw-bold">
@@ -84,27 +159,33 @@
                         <div class="row g-2">
                             <div class="col-6">
                                 <label class="form-label small">PM2.5</label>
-                                <input type="number" step="0.1" class="form-control form-control-sm" name="pm25" value="{{ simulation_result.inputs.pm25|default:'50' }}" required>
+                                <input type="number" step="0.1" class="form-control form-control-sm" name="pm25"
+                                       value="{{ simulation_result.inputs.pm25|default:'50' }}" required>
                             </div>
                             <div class="col-6">
                                 <label class="form-label small">PM10</label>
-                                <input type="number" step="0.1" class="form-control form-control-sm" name="pm10" value="{{ simulation_result.inputs.pm10|default:'40' }}" required>
+                                <input type="number" step="0.1" class="form-control form-control-sm" name="pm10"
+                                       value="{{ simulation_result.inputs.pm10|default:'40' }}" required>
                             </div>
                             <div class="col-6">
                                 <label class="form-label small">NO2</label>
-                                <input type="number" step="0.1" class="form-control form-control-sm" name="no2" value="{{ simulation_result.inputs.no2|default:'20' }}" required>
+                                <input type="number" step="0.1" class="form-control form-control-sm" name="no2"
+                                       value="{{ simulation_result.inputs.no2|default:'20' }}" required>
                             </div>
                             <div class="col-6">
                                 <label class="form-label small">CO</label>
-                                <input type="number" step="0.1" class="form-control form-control-sm" name="co" value="{{ simulation_result.inputs.co|default:'1.5' }}" required>
+                                <input type="number" step="0.1" class="form-control form-control-sm" name="co"
+                                       value="{{ simulation_result.inputs.co|default:'1.5' }}" required>
                             </div>
                             <div class="col-6">
                                 <label class="form-label small">SO2</label>
-                                <input type="number" step="0.1" class="form-control form-control-sm" name="so2" value="{{ simulation_result.inputs.so2|default:'5' }}" required>
+                                <input type="number" step="0.1" class="form-control form-control-sm" name="so2"
+                                       value="{{ simulation_result.inputs.so2|default:'5' }}" required>
                             </div>
                             <div class="col-6">
                                 <label class="form-label small">O3</label>
-                                <input type="number" step="0.1" class="form-control form-control-sm" name="o3" value="{{ simulation_result.inputs.o3|default:'30' }}" required>
+                                <input type="number" step="0.1" class="form-control form-control-sm" name="o3"
+                                       value="{{ simulation_result.inputs.o3|default:'30' }}" required>
                             </div>
                         </div>
 
@@ -112,15 +193,18 @@
                         <div class="row g-2">
                             <div class="col-4">
                                 <label class="form-label small">Temp</label>
-                                <input type="number" step="0.1" class="form-control form-control-sm" name="temperature" value="{{ simulation_result.inputs.temperature|default:'25' }}" required>
+                                <input type="number" step="0.1" class="form-control form-control-sm" name="temperature"
+                                       value="{{ simulation_result.inputs.temperature|default:'25' }}" required>
                             </div>
                             <div class="col-4">
                                 <label class="form-label small">Umid</label>
-                                <input type="number" step="0.1" class="form-control form-control-sm" name="humidity" value="{{ simulation_result.inputs.humidity|default:'60' }}" required>
+                                <input type="number" step="0.1" class="form-control form-control-sm" name="humidity"
+                                       value="{{ simulation_result.inputs.humidity|default:'60' }}" required>
                             </div>
                             <div class="col-4">
                                 <label class="form-label small">Vento</label>
-                                <input type="number" step="0.1" class="form-control form-control-sm" name="wind_speed" value="{{ simulation_result.inputs.wind_speed|default:'5' }}" required>
+                                <input type="number" step="0.1" class="form-control form-control-sm" name="wind_speed"
+                                       value="{{ simulation_result.inputs.wind_speed|default:'5' }}" required>
                             </div>
                         </div>
 
@@ -161,23 +245,39 @@
                 <div class="card-header bg-white">
                     <ul class="nav nav-tabs card-header-tabs" id="myTab" role="tablist">
                         <li class="nav-item">
-                            <button class="nav-link active" id="dist-tab" data-bs-toggle="tab" data-bs-target="#dist" type="button">Distribuição</button>
+                            <button class="nav-link active" id="dist-tab" data-bs-toggle="tab" data-bs-target="#dist"
+                                    type="button">Distribuição
+                            </button>
                         </li>
                         <li class="nav-item">
-                            <button class="nav-link" id="top-tab" data-bs-toggle="tab" data-bs-target="#top" type="button">Mais Poluídas</button>
+                            <button class="nav-link" id="top-tab" data-bs-toggle="tab" data-bs-target="#top"
+                                    type="button">Mais Poluídas
+                            </button>
                         </li>
                         <li class="nav-item">
-                            <button class="nav-link" id="bottom-tab" data-bs-toggle="tab" data-bs-target="#bottom" type="button">Menos Poluídas</button>
+                            <button class="nav-link" id="bottom-tab" data-bs-toggle="tab" data-bs-target="#bottom"
+                                    type="button">Menos Poluídas
+                            </button>
                         </li>
                         <li class="nav-item">
-                            <button class="nav-link" id="all-cities-tab" data-bs-toggle="tab" data-bs-target="#allcities" type="button">Todas</button>
+                            <button class="nav-link" id="all-cities-tab" data-bs-toggle="tab"
+                                    data-bs-target="#allcities" type="button">Todas
+                            </button>
                         </li>
                         <li class="nav-item">
-                            <button class="nav-link" id="corr-tab" data-bs-toggle="tab" data-bs-target="#corr" type="button">Correlações</button>
+                            <button class="nav-link" id="corr-tab" data-bs-toggle="tab" data-bs-target="#corr"
+                                    type="button">Correlações
+                            </button>
                         </li>
-                        <!-- Aba Leituras removida daqui -->
                         <li class="nav-item">
-                            <button class="nav-link" id="guide-tab" data-bs-toggle="tab" data-bs-target="#guide" type="button">Guia</button>
+                            <button class="nav-link" id="counts-tab" data-bs-toggle="tab" data-bs-target="#counts"
+                                    type="button">Leituras/Nível
+                            </button>
+                        </li>
+                        <li class="nav-item">
+                            <button class="nav-link" id="guide-tab" data-bs-toggle="tab" data-bs-target="#guide"
+                                    type="button">Guia
+                            </button>
                         </li>
                     </ul>
                 </div>
@@ -186,24 +286,31 @@
 
                         <!-- Aba 1: Distribuição -->
                         <div class="tab-pane fade show active" id="dist">
-                             {% if graph_dist %}
-                                <img src="data:image/png;base64,{{ graph_dist }}" class="img-fluid" style="max-height: 300px; width: 100%; object-fit: contain;">
+                            {% if graph_dist %}
+                                <img src="data:image/png;base64,{{ graph_dist }}" class="img-fluid"
+                                     style="max-height: 300px; width: 100%; object-fit: contain;">
                             {% endif %}
                         </div>
 
                         <!-- Aba 2: Mais Poluídas -->
                         <div class="tab-pane fade" id="top">
-                             {% if graph_top10 %}
-                                <div class="alert alert-danger py-1 text-center small mb-2">Cidades com maiores médias de AQI (Pior qualidade do ar)</div>
-                                <img src="data:image/png;base64,{{ graph_top10 }}" class="img-fluid" style="max-height: 300px; width: 100%; object-fit: contain;">
+                            {% if graph_top10 %}
+                                <div class="alert alert-danger py-1 text-center small mb-2">Cidades com maiores médias
+                                    de AQI (Pior qualidade do ar)
+                                </div>
+                                <img src="data:image/png;base64,{{ graph_top10 }}" class="img-fluid"
+                                     style="max-height: 300px; width: 100%; object-fit: contain;">
                             {% endif %}
                         </div>
 
                         <!-- Aba 3: Menos Poluídas -->
                         <div class="tab-pane fade" id="bottom">
-                             {% if graph_bottom10 %}
-                                <div class="alert alert-success py-1 text-center small mb-2">Cidades com menores médias de AQI (Melhor qualidade do ar)</div>
-                                <img src="data:image/png;base64,{{ graph_bottom10 }}" class="img-fluid" style="max-height: 300px; width: 100%; object-fit: contain;">
+                            {% if graph_bottom10 %}
+                                <div class="alert alert-success py-1 text-center small mb-2">Cidades com menores médias
+                                    de AQI (Melhor qualidade do ar)
+                                </div>
+                                <img src="data:image/png;base64,{{ graph_bottom10 }}" class="img-fluid"
+                                     style="max-height: 300px; width: 100%; object-fit: contain;">
                             {% endif %}
                         </div>
 
@@ -213,16 +320,16 @@
                             <div class="table-scroll">
                                 <table class="table table-striped table-hover table-sm">
                                     <thead class="table-dark sticky-top">
-                                        <tr>
-                                            <th>#</th>
-                                            <th>Cidade</th>
-                                            <th>Coletas</th> <!-- Nova coluna -->
-                                            <th>AQI Médio</th>
-                                            <th>Status</th>
-                                        </tr>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Cidade</th>
+                                        <th>Coletas</th> <!-- Nova coluna -->
+                                        <th>AQI Médio</th>
+                                        <th>Status</th>
+                                    </tr>
                                     </thead>
                                     <tbody>
-                                        {% for item in all_cities_data %}
+                                    {% for item in all_cities_data %}
                                         <tr>
                                             <td>{{ item.rank }}º</td>
                                             <td>{{ item.city }}</td>
@@ -240,75 +347,96 @@
                                                 {% endif %}
                                             </td>
                                         </tr>
-                                        {% endfor %}
+                                    {% endfor %}
                                     </tbody>
                                 </table>
                             </div>
                         </div>
-
-                        <!-- Aba 5: Correlações -->
-                        <div class="tab-pane fade" id="corr">
-                             {% if graph_corr %}
+                        <div class="tab-pane fade" id="counts">
+                            {% if graph_counts %}
                                 <div class="text-center">
-                                    <img src="data:image/png;base64,{{ graph_corr }}" class="img-fluid" style="max-height: 500px; width: 100%; object-fit: contain;">
-                                    <p class="text-muted small mt-2">Cores quentes (vermelho) indicam correlação positiva (aumenta o AQI).</p>
+                                    <div class="alert alert-info py-1 text-center small mb-2">Quantidade absoluta de
+                                        medições classificadas em cada categoria
+                                    </div>
+                                    <img src="data:image/png;base64,{{ graph_counts }}" class="img-fluid"
+                                         style="max-height: 400px; width: 100%; object-fit: contain;">
                                 </div>
                             {% endif %}
                         </div>
 
-                        <!-- Aba Leituras removida daqui -->
-
-                        <!-- Aba 7: Guia -->
+                        <!-- Aba 5: Correlações -->
+                        <div class="tab-pane fade" id="corr">
+                            {% if graph_corr %}
+                                <div class="text-center">
+                                    <img src="data:image/png;base64,{{ graph_corr }}" class="img-fluid"
+                                         style="max-height: 500px; width: 100%; object-fit: contain;">
+                                    <p class="text-muted small mt-2">Cores quentes (vermelho) indicam correlação
+                                        positiva (aumenta o AQI).</p>
+                                </div>
+                            {% endif %}
+                        </div>
                         <div class="tab-pane fade" id="guide">
-                            <!-- Seção 1: Tabela de Cores (Mantida) -->
                             <h5 class="mb-3 text-muted">Tabela de Referência AQI</h5>
                             <div class="table-responsive mb-5">
                                 <table class="table table-bordered table-sm text-center align-middle">
                                     <thead class="table-light">
-                                        <tr>
-                                            <th>AQI</th>
-                                            <th>Classificação</th>
-                                            <th>Cor</th>
-                                            <th>Descrição</th>
-                                        </tr>
+                                    <tr>
+                                        <th>AQI</th>
+                                        <th>Classificação</th>
+                                        <th>Cor</th>
+                                        <th>Descrição</th>
+                                    </tr>
                                     </thead>
                                     <tbody>
-                                        <tr>
-                                            <td>0 - 50</td>
-                                            <td class="text-success fw-bold">Bom</td>
-                                            <td><span class="badge badge-aqi-good w-100">&nbsp;</span></td>
-                                            <td class="text-start small text-muted">Qualidade satisfatória.</td>
-                                        </tr>
-                                        <tr>
-                                            <td>51 - 100</td>
-                                            <td class="text-warning fw-bold" style="color: #d39e00 !important;">Moderado</td>
-                                            <td><span class="badge badge-aqi-moderate w-100">&nbsp;</span></td>
-                                            <td class="text-start small text-muted">Aceitável, risco para grupos sensíveis.</td>
-                                        </tr>
-                                        <tr>
-                                            <td>101 - 150</td>
-                                            <td class="text-warning fw-bold" style="color: #fd7e14 !important;">Inadequado</td>
-                                            <td><span class="badge badge-aqi-sensitive w-100">&nbsp;</span></td>
-                                            <td class="text-start small text-muted">Grupos sensíveis podem sentir efeitos.</td>
-                                        </tr>
-                                        <tr>
-                                            <td>151 - 200</td>
-                                            <td class="text-danger fw-bold">Insalubre</td>
-                                            <td><span class="badge badge-aqi-unhealthy w-100">&nbsp;</span></td>
-                                            <td class="text-start small text-muted">Todos podem sentir efeitos na saúde.</td>
-                                        </tr>
-                                        <tr>
-                                            <td>201+</td>
-                                            <td style="color: #6f42c1; font-weight: bold;">Muito Insalubre+</td>
-                                            <td><span class="badge badge-aqi-very-unhealthy w-100">&nbsp;</span></td>
-                                            <td class="text-start small text-muted">Alerta de saúde geral.</td>
-                                        </tr>
+                                    <tr>
+                                        <td>0 - 50</td>
+                                        <td class="text-success fw-bold">Bom</td>
+                                        <td><span class="badge badge-aqi-good w-100">&nbsp;</span></td>
+                                        <td class="text-start small text-muted">Qualidade satisfatória.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>51 - 100</td>
+                                        <td class="text-warning fw-bold" style="color: #d39e00 !important;">Moderado
+                                        </td>
+                                        <td><span class="badge badge-aqi-moderate w-100">&nbsp;</span></td>
+                                        <td class="text-start small text-muted">Aceitável, risco para grupos
+                                            sensíveis.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>101 - 150</td>
+                                        <td class="text-warning fw-bold" style="color: #fd7e14 !important;">Inadequado
+                                        </td>
+                                        <td><span class="badge badge-aqi-sensitive w-100">&nbsp;</span></td>
+                                        <td class="text-start small text-muted">Grupos sensíveis podem sentir efeitos.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>151 - 200</td>
+                                        <td class="text-danger fw-bold">Insalubre</td>
+                                        <td><span class="badge badge-aqi-unhealthy w-100">&nbsp;</span></td>
+                                        <td class="text-start small text-muted">Todos podem sentir efeitos na saúde.
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>201 - 300</td>
+                                        <td style="color: #6f42c1; font-weight: bold;">Muito Insalubre+</td>
+                                        <td><span class="badge badge-aqi-very-unhealthy w-100">&nbsp;</span></td>
+                                        <td class="text-start small text-muted">Alerta de saúde geral, risco para todos os grupos.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>301+</td>
+                                        <td style="color: #6c0b0b; font-weight: bold;">Muito Insalubre+</td>
+                                        <td><span class="badge badge-aqi-hazardous w-100">&nbsp;</span></td>
+                                        <td class="text-start small text-muted">Alerta de calamidade, é provável que todos serão afetados.</td>
+                                    </tr>
                                     </tbody>
                                 </table>
                             </div>
 
                             <!-- Seção 2: Poluentes e Saúde (NOVA) -->
-                            <h5 class="mb-3 text-primary"><i class="fas fa-notes-medical"></i> Impacto dos Poluentes na Saúde (OMS)</h5>
+                            <h5 class="mb-3 text-primary"><i class="fas fa-notes-medical"></i> Impacto dos Poluentes na
+                                Saúde (OMS)</h5>
                             <div class="row g-3">
                                 <!-- PM2.5 -->
                                 <div class="col-md-6">
@@ -317,7 +445,9 @@
                                             <span class="pollutant-icon">PM<sub>2.5</sub></span>
                                             <h6 class="mb-0 fw-bold">Partículas Finas (< 2.5µm)</h6>
                                         </div>
-                                        <p class="small text-muted mb-0">Penetram profundamente nos pulmões e na corrente sanguínea. São o maior risco ambiental para a saúde, causando doenças cardiovasculares, respiratórias e câncer de pulmão.</p>
+                                        <p class="small text-muted mb-0">Penetram profundamente nos pulmões e na
+                                            corrente sanguínea. São o maior risco ambiental para a saúde, causando
+                                            doenças cardiovasculares, respiratórias e câncer de pulmão.</p>
                                     </div>
                                 </div>
                                 <!-- PM10 -->
@@ -327,7 +457,8 @@
                                             <span class="pollutant-icon">PM<sub>10</sub></span>
                                             <h6 class="mb-0 fw-bold">Partículas Inaláveis (< 10µm)</h6>
                                         </div>
-                                        <p class="small text-muted mb-0">Podem se alojar nos pulmões, causando irritação e agravamento de condições respiratórias como a asma.</p>
+                                        <p class="small text-muted mb-0">Podem se alojar nos pulmões, causando irritação
+                                            e agravamento de condições respiratórias como a asma.</p>
                                     </div>
                                 </div>
                                 <!-- NO2 -->
@@ -337,7 +468,9 @@
                                             <span class="pollutant-icon">NO<sub>2</sub></span>
                                             <h6 class="mb-0 fw-bold">Dióxido de Nitrogênio</h6>
                                         </div>
-                                        <p class="small text-muted mb-0">Associado a doenças respiratórias, principalmente asma e bronquite em crianças. Reduz a função pulmonar e aumenta a inflamação das vias aéreas.</p>
+                                        <p class="small text-muted mb-0">Associado a doenças respiratórias,
+                                            principalmente asma e bronquite em crianças. Reduz a função pulmonar e
+                                            aumenta a inflamação das vias aéreas.</p>
                                     </div>
                                 </div>
                                 <!-- O3 -->
@@ -347,7 +480,9 @@
                                             <span class="pollutant-icon">O<sub>3</sub></span>
                                             <h6 class="mb-0 fw-bold">Ozônio (Nível do Solo)</h6>
                                         </div>
-                                        <p class="small text-muted mb-0">Pode causar asma, redução da função pulmonar e doenças respiratórias. É formado pela reação da luz solar com outros poluentes.</p>
+                                        <p class="small text-muted mb-0">Pode causar asma, redução da função pulmonar e
+                                            doenças respiratórias. É formado pela reação da luz solar com outros
+                                            poluentes.</p>
                                     </div>
                                 </div>
                                 <!-- SO2 -->
@@ -357,7 +492,9 @@
                                             <span class="pollutant-icon">SO<sub>2</sub></span>
                                             <h6 class="mb-0 fw-bold">Dióxido de Enxofre</h6>
                                         </div>
-                                        <p class="small text-muted mb-0">Afeta o sistema respiratório e as funções pulmonares, além de causar irritação nos olhos. Precursor da chuva ácida.</p>
+                                        <p class="small text-muted mb-0">Afeta o sistema respiratório e as funções
+                                            pulmonares, além de causar irritação nos olhos. Precursor da chuva
+                                            ácida.</p>
                                     </div>
                                 </div>
                                 <!-- CO -->
@@ -367,13 +504,20 @@
                                             <span class="pollutant-icon">CO</span>
                                             <h6 class="mb-0 fw-bold">Monóxido de Carbono</h6>
                                         </div>
-                                        <p class="small text-muted mb-0">Reduz a capacidade do sangue de transportar oxigênio. Em altas concentrações, causa tontura, dor de cabeça e riscos cardiovasculares.</p>
+                                        <p class="small text-muted mb-0">Reduz a capacidade do sangue de transportar
+                                            oxigênio. Em altas concentrações, causa tontura, dor de cabeça e riscos
+                                            cardiovasculares.</p>
                                     </div>
                                 </div>
                             </div>
 
                             <div class="alert alert-light border mt-4 small">
-                                <i class="fas fa-info-circle"></i> <strong>Fonte:</strong> Informações baseadas nas diretrizes globais da <a href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health" target="_blank" class="text-decoration-none fw-bold">Organização Mundial da Saúde (OMS)</a> e <a href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank" class="text-decoration-none fw-bold">US EPA</a>.
+                                <i class="fas fa-info-circle"></i> <strong>Fonte:</strong> Informações baseadas nas
+                                diretrizes globais da <a
+                                    href="https://www.who.int/news-room/fact-sheets/detail/ambient-(outdoor)-air-quality-and-health"
+                                    target="_blank" class="text-decoration-none fw-bold">Organização Mundial da Saúde
+                                (OMS)</a> e <a href="https://www.airnow.gov/aqi/aqi-basics/" target="_blank"
+                                               class="text-decoration-none fw-bold">US EPA</a>.
                             </div>
                         </div>
 

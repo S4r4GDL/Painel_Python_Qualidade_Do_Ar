@@ -1,3 +1,5 @@
+# Nome do arquivo: dashboard/views.py
+
 import matplotlib
 
 matplotlib.use('Agg')
@@ -113,7 +115,7 @@ def home(request):
                 status = 'Moderado'
                 alert_class = 'moderate'
             elif aqi_val <= 150:
-                status = 'Inadequado para Grupos Sensíveis'
+                status = 'Inadequado'
                 alert_class = 'sensitive'
             elif aqi_val <= 200:
                 status = 'Insalubre'
@@ -152,10 +154,9 @@ def home(request):
         graph_dist = get_graph()
 
         # --- LÓGICA DE RANKING E TABELA ---
-        # Agrupa por cidade e calcula média E contagem
         city_stats = df.groupby('city')['aqi'].agg(['mean', 'count']).sort_values(by='mean', ascending=False)
 
-        # Gráfico 2: Top 10 Mais Poluídas (Usa a média calculada no groupby)
+        # Gráfico 2: Top 10 Mais Poluídas
         plt.figure(figsize=(10, 5))
         top10 = city_stats['mean'].head(10)
         sns.barplot(x=top10.values, y=top10.index, hue=top10.index, palette='magma', legend=False)
@@ -169,17 +170,16 @@ def home(request):
         plt.title('Top 10 Cidades Menos Poluídas (Melhor Ar)')
         graph_bottom10 = get_graph()
 
-        # Lista com Todas as Cidades (incluindo contagem)
+        # Lista com Todas as Cidades
         all_cities_data = []
         for i, (city, row) in enumerate(city_stats.iterrows()):
             all_cities_data.append({
                 'rank': i + 1,
                 'city': city,
                 'aqi': round(row['mean'], 2),
-                'count': int(row['count'])  # Nova informação de contagem
+                'count': int(row['count'])
             })
 
-        # Gráfico 4: Correlação
         plt.figure(figsize=(8, 6))
         numeric_cols = df.select_dtypes(include=[np.number]).columns
         corr_matrix = df[numeric_cols].corr()
@@ -188,7 +188,47 @@ def home(request):
         plt.title('Correlação das Variáveis com o AQI')
         graph_corr = get_graph()
 
-        # REMOVIDO: Gráfico 5 de Leituras
+        def classify_aqi_level(aqi):
+            if aqi <= 50:
+                return 'Bom'
+            elif aqi <= 100:
+                return 'Moderado'
+            elif aqi <= 150:
+                return 'Inadequado'
+            elif aqi <= 200:
+                return 'Insalubre'
+            elif aqi <= 300:
+                return 'Muito Insalubre'
+            else:
+                return 'Perigoso'
+
+        df_counts = df.copy()
+        df_counts['nivel'] = df_counts['aqi'].apply(classify_aqi_level)
+
+        order_levels = ['Bom', 'Moderado', 'Inadequado', 'Insalubre', 'Muito Insalubre', 'Perigoso']
+        palette_levels = {
+            'Bom': '#28a745',
+            'Moderado': '#ffc107',
+            'Inadequado': '#fd7e14',
+            'Insalubre': '#dc3545',
+            'Muito Insalubre': '#6f42c1',
+            'Perigoso': '#790000'
+        }
+
+        plt.figure(figsize=(10, 5))
+        ax = sns.countplot(x='nivel', data=df_counts, order=order_levels, hue='nivel', palette=palette_levels,
+                           legend=False)
+        plt.title('Total de Leituras por Categoria de Qualidade do Ar')
+        plt.xlabel('Categoria')
+        plt.ylabel('Quantidade de Registros')
+
+        for p in ax.patches:
+            height = p.get_height()
+            if not np.isnan(height):  # Verifica se há barra para evitar erro
+                ax.annotate(f'{int(height)}', (p.get_x() + p.get_width() / 2., height),
+                            ha='center', va='bottom', fontsize=10, color='black')
+
+        graph_counts = get_graph()
 
         context.update({
             'kpis': kpis,
@@ -197,6 +237,7 @@ def home(request):
             'graph_bottom10': graph_bottom10,
             'all_cities_data': all_cities_data,
             'graph_corr': graph_corr,
+            'graph_counts': graph_counts,
             'model_metrics': metrics,
             'simulation_result': simulation_result
         })
